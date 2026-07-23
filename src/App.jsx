@@ -64,7 +64,7 @@ function App() {
                 className="delete-btn"
                 onClick={() => deleteTask(todo.id)}
               >
-                Delete
+                DELETE
               </button>
             </li>
           ))}
