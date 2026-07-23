@@ -2,42 +2,73 @@ import { useState } from "react";
 import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [task, setTask] = useState("");
+  const [todos, setTodos] = useState([]);
 
-  const increment = () => {
-    setCount((prev) => prev + 1);
+  const addTask = () => {
+    if (task.trim() === "") return;
+
+    setTodos([
+      ...todos,
+      {
+        id: Date.now(),
+        text: task,
+        completed: false,
+      },
+    ]);
+
+    setTask("");
   };
 
-  const decrement = () => {
-    if (count > 0) {
-      setCount((prev) => prev - 1);
-    }
+  const deleteTask = (id) => {
+    setTodos(todos.filter((todo) => todo.id !== id));
   };
 
-  const reset = () => {
-    setCount(0);
+  const toggleComplete = (id) => {
+    setTodos(
+      todos.map((todo) =>
+        todo.id === id
+          ? { ...todo, completed: !todo.completed }
+          : todo
+      )
+    );
   };
 
   return (
     <div className="container">
-      <div className="card">
-        <h1>React Counter App</h1>
+      <div className="todo-card">
+        <h1>📝 To-Do App</h1>
 
-        <h2>{count}</h2>
+        <div className="input-section">
+          <input
+            type="text"
+            placeholder="Enter a task..."
+            value={task}
+            onChange={(e) => setTask(e.target.value)}
+          />
 
-        <div className="buttons">
-          <button className="increment" onClick={increment}>
-            +
-          </button>
-
-          <button className="decrement" onClick={decrement}>
-            -
-          </button>
-
-          <button className="reset" onClick={reset}>
-            Reset
-          </button>
+          <button onClick={addTask}>Add</button>
         </div>
+
+        <ul>
+          {todos.map((todo) => (
+            <li key={todo.id}>
+              <span
+                className={todo.completed ? "completed" : ""}
+                onClick={() => toggleComplete(todo.id)}
+              >
+                {todo.text}
+              </span>
+
+              <button
+                className="delete-btn"
+                onClick={() => deleteTask(todo.id)}
+              >
+                Delete
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

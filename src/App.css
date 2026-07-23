@@ -5,64 +5,78 @@
 }
 
 body {
+  font-family: Arial, sans-serif;
   background: #f4f4f4;
-  font-family: Arial, Helvetica, sans-serif;
 }
 
 .container {
-  height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center;
+  margin-top: 60px;
 }
 
-.card {
-  width: 350px;
+.todo-card {
+  width: 420px;
   background: white;
-  padding: 40px;
-  border-radius: 12px;
-  text-align: center;
-  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
 }
 
-.card h1 {
+h1 {
+  text-align: center;
   margin-bottom: 20px;
 }
 
-.card h2 {
-  font-size: 60px;
-  margin-bottom: 25px;
-}
-
-.buttons {
+.input-section {
   display: flex;
-  justify-content: center;
-  gap: 15px;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
-button {
+.input-section input {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.input-section button {
   padding: 10px 20px;
-  font-size: 18px;
-  border: none;
   cursor: pointer;
-  border-radius: 8px;
-}
-
-.increment {
-  background: green;
+  background: #2196f3;
   color: white;
+  border: none;
+  border-radius: 5px;
 }
 
-.decrement {
-  background: red;
+ul {
+  list-style: none;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #eeeeee;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+span {
+  cursor: pointer;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: gray;
+}
+
+.delete-btn {
+  background: crimson;
   color: white;
-}
-
-.reset {
-  background: #444;
-  color: white;
-}
-
-button:hover {
-  opacity: 0.9;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
 }
