@@ -1,82 +1,104 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* ==========================================
+   EaseMarg Custom Animations & Styling
+   ================================---------- */
+
+/* Smooth scrolling for the whole page */
+html {
+  scroll-behavior: smooth;
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f4f4;
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-.container {
-  display: flex;
-  justify-content: center;
-  margin-top: 60px;
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-.todo-card {
-  width: 420px;
-  background: white;
-  padding: 25px;
-  border-radius: 10px;
-  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+  transition: background 0.3s ease;
 }
 
-h1 {
-  text-align: center;
-  margin-bottom: 20px;
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
 
-.input-section {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
+/* Keyframe Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.input-section input {
-  flex: 1;
-  padding: 10px;
-  font-size: 16px;
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+  }
 }
 
-.input-section button {
-  padding: 10px 20px;
-  cursor: pointer;
-  background: #2196f3;
-  color: white;
-  border: none;
-  border-radius: 5px;
+@keyframes floatCard {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
 }
 
-ul {
-  list-style: none;
+/* Apply fade-in animation to main dashboard elements */
+main > div {
+  animation: fadeIn 0.5s ease-out forwards;
 }
 
-li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #eeeeee;
-  padding: 10px;
-  border-radius: 6px;
-  margin-bottom: 10px;
+/* Interactive Card & Note Hover Effects */
+.grid > div, 
+main .bg-white, 
+main [class*="bg-amber-"], 
+main [class*="bg-rose-"], 
+main [class*="bg-emerald-"], 
+main [class*="bg-orange-"] {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-span {
-  cursor: pointer;
+.grid > div:hover, 
+main .bg-white:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
 }
 
-.completed {
-  text-decoration: line-through;
-  color: gray;
+/* Button Pulse Animation for Primary Actions */
+button.bg-indigo-600 {
+  transition: all 0.2s ease;
 }
 
-.delete-btn {
-  background: crimson;
-  color: white;
-  border: none;
-  padding: 6px 12px;
-  border-radius: 4px;
-  cursor: pointer;
+button.bg-indigo-600:hover {
+  transform: scale(1.02);
+  animation: pulseGlow 1.5s infinite;
+}
+
+/* Smooth Sidebar Transition Elements */
+aside button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+aside button:hover {
+  transform: translateX(4px);
 }
